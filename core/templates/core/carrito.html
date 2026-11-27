@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras | ElectronicsDH</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h1 { color: #1d2d44; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #00b4d8; color: white; }
+        .total-section { text-align: right; margin-top: 20px; font-size: 1.2rem; font-weight: bold; }
+        .btn-volver { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #1d2d44; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tu Carrito de Compras</h1>
+        
+        {% if carrito %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio Unitario</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for id, item in carrito.items %}
+                        <tr>
+                            <td>{{ item.nombre }}</td>
+                            <td>${{ item.precio }}</td>
+                            <td>{{ item.cantidad }}</td>
+                            <td>${% widthratio item.precio 1 item.cantidad %}</td>
+                            <td>
+                                <a href="{% url 'eliminar_producto' id %}" color: #d90429; text-decoration: none; font-weight: bold;">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div class="total-section">
+                Total General: ${{ total_general }}
+            </div>
+        {% else %}
+            <p style="text-align: center; color: #555; margin-top: 30px;">Tu carrito está vacío actualmente.</p>
+        {% endif %}
+
+        <div style="text-align: right; margin-top: 20px;">
+    <a href="{% url 'procesar_compra' %}" style="padding: 12px 25px; background: #2b9348; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">Finalizar Compra</a>
+</div>
+        
+        <a href="{% url 'home' %}" class="btn-volver">Volver al Catálogo</a>
+    </div>
+</body>
+</html>
+

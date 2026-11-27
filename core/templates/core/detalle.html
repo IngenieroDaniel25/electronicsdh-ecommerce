@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ElectronicsDH | ElectronicsDH</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        header { background-color: #1a1a2e; color: #fff; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: bold; color: #fff; text-decoration: none; }
+        .logo span { color: #00adb5; }
+        .nav-links a { color: #e0e0e0; text-decoration: none; font-weight: 500; }
+
+        .container { max-width: 900px; margin: 40px auto; padding: 20px; flex: 1; }
+        .card-detalle { background-color: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        
+        .btn-volver { display: inline-block; margin-bottom: 20px; color: #00adb5; text-decoration: none; font-weight: bold; }
+        .btn-volver:hover { text-decoration: underline; }
+
+        h1 { color: #1a1a2e; margin-bottom: 15px; font-size: 28px; }
+        .descripcion { font-size: 16px; color: #555; line-height: 1.6; margin-bottom: 25px; }
+        
+        .precio-stock { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+        .precio { font-size: 32px; font-weight: bold; color: #10ac84; }
+        .stock { background-color: #e3fcf7; color: #0e8566; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
+        
+        .btn-comprar { background-color: #00adb5; color: white; border: none; padding: 12px 25px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        .btn-comprar:hover { background-color: #008891; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">Electronics<span>DH</span></a>
+        <nav class="nav-links">
+            <a href="/">Inicio</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <a href="/" class="btn-volver">&larr; Volver al catálogo</a>
+        
+       <div class="card-detalle">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px; margin-bottom: 20px;">
+            {% endif %}
+            <h1>{{ producto.nombre }}</h1>
+            <p class="descripcion">{{ producto.descripcion }}</p>
+            
+            <div class="precio-stock">
+                <span class="precio">${{ producto.precio }}</span>
+                <span class="stock">Disponibles: {{ producto.stock }} unidades</span>
+            </div>
+
+          <a href="{% url 'agregar_al_carrito' producto.id %}" class="btn-comprar">Comprar producto</a>
+        </div>
+    </div>
+
+</body>
+</html>

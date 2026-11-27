@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ElectronicsDH | Tienda de Tecnología</title>
+    <style>
+
+        .detalles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+}
+.precio {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #00b4d8;
+}
+.stock {
+    font-size: 0.85rem;
+    color: #555;
+    white-space: nowrap; /* Evita que el texto del stock se baje de línea */
+}
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Navbar superior */
+        header { background-color: #1a1a2e; color: #fff; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .logo { font-size: 24px; font-weight: bold; color: #fff; text-decoration: none; }
+        .logo span { color: #00adb5; }
+        
+        .nav-links a { color: #e0e0e0; text-decoration: none; margin-left: 20px; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: #00adb5; }
+        
+        /* Seccion Principal */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; flex: 1; }
+        .hero-banner { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; text-align: center; }
+        .hero-banner h2 { font-size: 28px; margin-bottom: 10px; }
+        .hero-banner p { color: #c5c6c7; font-size: 16px; }
+
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        .section-title { font-size: 22px; color: #222f3e; }
+        
+        /* Grid de Productos */
+        .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        .card-producto { background-color: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-producto:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .card-producto h3 { color: #1a1a2e; margin-bottom: 10px; font-size: 18px; }
+        .card-producto p { color: #666; font-size: 14px; margin-bottom: 15px; line-height: 1.4; }
+        
+        .detalles { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; }
+        .precio { font-size: 20px; font-weight: bold; color: #10ac84; }
+        .stock { font-size: 12px; background-color: #e3fcf7; color: #0e8566; padding: 4px 8px; border-radius: 5px; font-weight: 600; }
+        
+        .btn-comprar { margin-top: 15px; width: 100%; background-color: #00adb5; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: background 0.2s; text-decoration: none; text-align: center; display: block; }
+        .btn-comprar:hover { background-color: #008891; }
+        
+        /* Footer */
+        footer { background-color: #1a1a2e; color: #a4b0be; text-align: center; padding: 20px; margin-top: 40px; font-size: 14px; }
+        footer strong { color: #fff; }
+    </style>
+</head>
+<body>
+
+  <header>
+        <a href="/" class="logo">Electronics<span>DH</span></a>
+        <nav class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="#quienes-somos">Quiénes Somos</a>
+            <a href="#contacto">Contacto</a>
+            <a href="{% url 'ver_carrito' %}">Carrito ({{ request.session.carrito|length }})</a>
+            <a href="/admin/" target="_blank" class="admin-link">Panel Admin</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="hero-banner">
+            <h2>Soluciones de Redes y Tecnología</h2>
+            <p>Los mejores componentes de red, cámaras y accesorios con entrega garantizada.</p>
+        </div>
+
+        <div class="section-header">
+            <h2 class="section-title">Catálogo de Productos</h2>
+        </div>
+
+       <div class="grid-productos">
+    {% for producto in productos %}
+        <div class="card-producto">
+            <div>
+                <!-- Imagen limpia del producto -->
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="width: 100%; height: 180px; object-fit: contain; background: #ffffff; padding: 8px; border-radius: 8px; margin-bottom: 12px;">
+                {% endif %}
+
+                <h3>{{ producto.nombre }}</h3>
+                <p>{{ producto.descripcion }}</p>
+            </div>
+            
+            <div class="detalles">
+                <span class="precio">${{ producto.precio }}</span>
+                <span class="stock">Stock: {{ producto.stock }} un.</span>
+                <a href="{% url 'detalle_producto' producto.id %}" class="btn-comprar">Ver Detalle</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay productos disponibles en este momento.</p>
+    {% endfor %}
+</div>
+
+    <footer>
+        <p>&copy; 2026 <strong>ElectronicsDH</strong>. Todos los derechos reservados. Proyecto Web Diploma.</p>
+    </footer>
+
+<!-- Sección Quiénes Somos -->
+    <section id="quienes-somos" style="background: #fff; padding: 50px 20px; margin-top: 40px; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="color: #1a1a2e; margin-bottom: 20px; font-size: 26px;">¿Quiénes Somos?</h2>
+            <p style="color: #555; line-height: 1.6; font-size: 16px;">
+                En <strong>ElectronicsDH</strong> somos especialistas en soluciones tecnológicas y redes de alta velocidad. 
+                Nos apasiona conectar hogares y oficinas con equipos de calidad garantizada (routers, cámaras de seguridad y accesorios), 
+                ofreciendo innovación, soporte y confianza para todos nuestros clientes.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" style="background: #1a1a2e; color: white; padding: 50px 20px; text-align: center;">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h2 style="margin-bottom: 20px; font-size: 26px; color: #00adb5;">Contacto Directo</h2>
+            <p style="color: #c5c6c7; margin-bottom: 15px;">¿Tienes dudas o necesitas cotizar componentes de red para tu proyecto?</p>
+            <p style="font-size: 18px; font-weight: bold;">📧 Soporte: contacto@electronicsdh.com</p>
+            <p style="font-size: 18px; font-weight: bold; margin-top: 10px;">📱 Teléfono / WhatsApp: +58 (.___) _______</p>
+        </div>
+    </section>
+
+
+</body>
+</html>

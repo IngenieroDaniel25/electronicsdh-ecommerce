@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra Exitosa | ElectronicsDH</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 0; padding: 40px; text-align: center; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h1 { color: #2b9348; }
+        p { color: #555; font-size: 1.1rem; }
+        .btn-volver { display: inline-block; margin-top: 20px; padding: 12px 25px; background: #1d2d44; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¡Compra Realizada con Éxito!</h1>
+        <p>Gracias por tu compra en <strong>ElectronicsDH</strong>. Tu pedido ha sido procesado y el inventario actualizado correctamente.</p>
+        <a href="{% url 'home' %}" class="btn-volver">Regresar al Inicio</a>
+    </div>
+</body>
+</html>
